@@ -1,62 +1,89 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M.O. Intelligence 5.0</title>
 <style>
-body {
-  background: #080a0f;
-  color: #e7c785;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px;
-}
-.logo {
-  font-size: 80px;
-  font-family: Georgia;
-}
-button {
-  background: #e7c785;
-  color: #080a0f;
-  border: none;
-  border-radius: 8px;
-  padding: 16px;
-  width: 100%;
-  max-width: 350px;
-  margin: 6px;
-  font-weight: bold;
-}
-#status {
-  color: silver;
-  padding: 20px;
-  line-height: 1.6;
-}
+*{box-sizing:border-box}
+body{background:#080a0f;color:#e7c785;font-family:Arial,sans-serif;text-align:center;padding:15px}
+main{max-width:480px;margin:auto}
+.logo{font:75px Georgia}
+h1{font-size:25px}
+button{background:#e7c785;color:#080a0f;border:0;border-radius:8px;padding:15px;width:100%;margin:5px 0;font-weight:bold}
+#status,#chat{color:silver;padding:15px;line-height:1.5}
+#chat{background:#14171d;border:1px solid #e7c785;border-radius:10px;text-align:left;min-height:120px;max-height:280px;overflow:auto}
+input{width:100%;padding:15px;background:#14171d;color:white;border:1px solid #e7c785;border-radius:8px;margin-top:10px;font-size:16px}
+small{color:silver}
 </style>
 </head>
 <body>
+<main>
 <div class="logo">M</div>
 <h1>M.O. INTELLIGENCE</h1>
 <p>PERSONAL INTELLIGENCE SYSTEM</p>
-<p>V5.0 — ALPHA LITE</p>
-
+<p>V5.0 — ALPHA 0.2</p>
 <button onclick="ativar()">INICIAR SISTEMA</button>
-<button onclick="mostrar('MO CRIATIVE — Transformamos ideias em realidade.')">MODO EMPRESARIAL</button>
-<button onclick="mostrar('Memória inicial: demonstração pública.')">MEMÓRIA</button>
-<button onclick="mostrar('Ações externas exigem autorização.')">SEGURANÇA</button>
-<button onclick="mostrar('Alpha Lite. IA e voz ainda não integradas.')">RELATÓRIO DE SITUAÇÃO</button>
-
+<button onclick="responder('modo empresarial')">MODO EMPRESARIAL</button>
+<button onclick="responder('memória')">MEMÓRIA</button>
+<button onclick="responder('segurança')">SEGURANÇA</button>
+<button onclick="responder('relatório')">RELATÓRIO DE SITUAÇÃO</button>
 <p id="status">Sistema em espera.</p>
-
+<h2>Central de conversa</h2>
+<div id="chat">M.O.: Aguardando comando, Senhor.</div>
+<input id="mensagem" placeholder="Digite seu comando">
+<button onclick="enviar()">ENVIAR COMANDO</button>
+<small>Modo local de teste — IA online pendente.</small>
+</main>
 <script>
-function mostrar(texto) {
-  document.getElementById('status').textContent = texto;
+var ativo=false;
+function registrar(nome,texto){
+var p=document.createElement('p');
+p.textContent=nome+': '+texto;
+var chat=document.getElementById('chat');
+chat.appendChild(p);
+chat.scrollTop=chat.scrollHeight;
 }
-function ativar() {
-  mostrar('Sistema ativado. M.O. Intelligence à disposição, Senhor.');
+function ativar(){
+ativo=true;
+document.getElementById('status').textContent='Sistema ativo.';
+registrar('M.O.','Sistema ativado. À disposição, Senhor.');
 }
+function responder(texto){
+var t=texto.toLowerCase().trim();
+if(t==='iniciar sistema'||t==='ativar sistema'){
+ativar();
+return;
+}
+if(!ativo){
+registrar('M.O.','Inicie o sistema primeiro, Senhor.');
+return;
+}
+var resposta;
+if(t==='modo empresarial'){
+resposta='MO CRIATIVE. Transformamos ideias em realidade.';
+}else if(t==='memória'||t==='memoria'){
+resposta='Módulo de memória privada ainda em desenvolvimento.';
+}else if(t==='segurança'||t==='seguranca'){
+resposta='Ações externas exigem autorização.';
+}else if(t.indexOf('relatório')!==-1){
+resposta='Alpha 0.2 ativa. Interface e comandos locais disponíveis. IA online e voz pendentes.';
+}else{
+resposta='Comando ainda não disponível no modo local, Senhor.';
+}
+registrar('M.O.',resposta);
+}
+function enviar(){
+var campo=document.getElementById('mensagem');
+var texto=campo.value.trim();
+if(!texto)return;
+registrar('Senhor',texto);
+campo.value='';
+responder(texto);
+}
+document.getElementById('mensagem').onkeydown=function(e){
+if(e.keyCode===13)enviar();
+};
 </script>
 </body>
 </html>
-
