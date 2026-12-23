@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.O. Intelligence 5.0</title>
+<style>
+body {
+  background: #080a0f;
+  color: #e7c785;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+.logo {
+  font-size: 80px;
+  font-family: Georgia;
+}
+button {
+  background: #e7c785;
+  color: #080a0f;
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  max-width: 350px;
+  margin: 6px;
+  font-weight: bold;
+}
+#status {
+  color: silver;
+  padding: 20px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="logo">M</div>
+<h1>M.O. INTELLIGENCE</h1>
+<p>PERSONAL INTELLIGENCE SYSTEM</p>
+<p>V5.0 — ALPHA LITE</p>
+
+<button onclick="ativar()">INICIAR SISTEMA</button>
+<button onclick="mostrar('MO CRIATIVE — Transformamos ideias em realidade.')">MODO EMPRESARIAL</button>
+<button onclick="mostrar('Memória inicial: demonstração pública.')">MEMÓRIA</button>
+<button onclick="mostrar('Ações externas exigem autorização.')">SEGURANÇA</button>
+<button onclick="mostrar('Alpha Lite. IA e voz ainda não integradas.')">RELATÓRIO DE SITUAÇÃO</button>
+
+<p id="status">Sistema em espera.</p>
+
+<script>
+function mostrar(texto) {
+  document.getElementById('status').textContent = texto;
+}
+function ativar() {
+  mostrar('Sistema ativado. M.O. Intelligence à disposição, Senhor.');
+}
+</script>
+</body>
+</html>
+
