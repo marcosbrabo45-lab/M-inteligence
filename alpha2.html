@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>M.O. Intelligence 5.0 • Alfa 2 Lite</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080a0f;color:#d3d6da;font:15px Arial,sans-serif}main{max-width:460px;margin:auto;padding:18px 14px}header{text-align:center;border-bottom:1px solid #38332a;padding:14px 0}h1{font-size:18px;color:#e7c785;letter-spacing:1px;margin:8px 0}h2{font-size:18px;color:#e7c785}small{color:#abb0b9}button{font:inherit;background:#171a21;border:1px solid #454139;border-radius:8px;padding:12px 9px;color:#e7c785;min-height:44px}button:focus,input:focus{outline:2px solid #e7c785;outline-offset:2px}nav{display:flex;gap:5px;margin:12px 0}nav button{flex:1;min-width:0;font-size:13px;padding:10px 3px}nav button[aria-current=true]{background:#e7c785;color:#080a0f}section{padding:10px 0}.center{text-align:center}.mark{font-size:48px;color:#e7c785;line-height:1.4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;gap:7px}input{min-width:0;flex:1;background:#171a21;border:1px solid #54504a;border-radius:8px;padding:12px;color:#fff;font-size:16px}#log{max-height:270px;overflow:auto;overflow-wrap:anywhere;margin:14px 0}.message{background:#171a21;padding:10px;border-radius:8px;margin-bottom:8px;line-height:1.5}.message b{color:#e7c785}p{line-height:1.5}.hint{font-size:12px;color:#abb0b9}.wide{width:100%;margin-bottom:8px}[hidden]{display:none!important}
+</style></head><body><main><header><div class="mark">M</div><h1>M.O. INTELLIGENCE</h1><small>5.0 • ALFA 2 LITE</small><p id="status">Sistema em espera • modo local</p></header>
+<nav aria-label="Navegação"><button data-page="home" aria-current="true">Central</button><button data-page="chat">Conversa</button><button data-page="modules">Módulos</button><button data-page="system">Sistema</button></nav>
+<section id="home" class="center"><h2>À disposição, Senhor.</h2><button id="start" class="wide">Iniciar sistema</button><div class="grid"><button data-module="Empresarial">MO CRIATIVE</button><button data-module="Memória">Memória</button><button data-module="Segurança">Segurança</button><button data-page="chat">Conversar</button></div></section>
+<section id="chat" hidden><h2>Conversa local</h2><p class="hint">Respostas programadas, sem IA generativa. Não digite informações sensíveis.</p><div id="log" role="log" aria-live="polite"></div><form id="form" class="row"><input id="cmd" placeholder="Digite seu comando" maxlength="500" aria-label="Comando" required autocomplete="off"><button type="submit">Enviar</button></form><p><button id="help">Ver comandos</button></p></section>
+<section id="modules" hidden><h2>12 módulos</h2><div id="module-grid" class="grid"></div><p id="detail" aria-live="polite"></p></section>
+<section id="system" hidden><h2>Sistema</h2><p>Dispositivo alvo: Galaxy J2 Core SM-J260M<br>Android 8.1 • 1 GB de RAM<br>Última foto: 330 MB de RAM livre e 9,4 GB de armazenamento.</p><p>Esta versão HTML não mede a RAM real do aparelho. IA online, voz, memória persistente e modo dedicado ainda não estão integrados.</p><button id="clear">Limpar conversa</button></section>
+<footer><small>Protótipo local • nenhuma conexão externa • histórico temporário</small></footer></main>
+<script>
+(function(){
+"use strict";
+var active=false;
+var moduleNames=["Assistente","Planejamento","Empresarial","Finanças","Pesquisa","Memória","Rotinas","Segurança","Criatividade","Projetos","Notas","Diagnóstico"];
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().replace(/[.!?]+$/,"");}
+function reply(s){switch(norm(s)){
+case "iniciar sistema":active=true;return "Sistema ativado. M.O. Intelligence à disposição, Senhor.";
+case "relatorio de situacao":return "Alfa 2 em modo local. IA online e voz ainda não integradas.";
+case "modo empresarial":return "MO CRIATIVE • @mocriative047. Transformamos ideias em realidade. Priorizar o contratante e aplicar três avaliações de qualidade.";
+case "analise a situacao":return "Descreva a situação, Senhor. Análise generativa ainda não disponível.";
+case "protocolo financeiro":return "Nenhuma compra ou investimento sem sua autorização. Módulo financeiro em preparação.";
+case "modo investigacao":return "Pesquisa online ainda não integrada. Não afirmarei fatos não verificados.";
+default:return "Comando ainda não reconhecido, Senhor. Consulte os comandos disponíveis.";
+}}
+var detailText={
+"Assistente":"Comandos locais na tela Conversa.",
+"Empresarial":"MO CRIATIVE • @mocriative047. Transformamos ideias em realidade. Revisões: impacto visual, perspectiva do contratante e potencial comercial.",
+"Segurança":"Ações externas, compras e investimentos exigem autorização. Não guardar senhas ou chaves de API.",
+"Memória":"Preferências da Alfa 1 preservadas. Conversa temporária; memória persistente privada ainda em desenvolvimento.",
+"Diagnóstico":"Informações de referência na tela Sistema."
+};
+var byId=function(id){return document.getElementById(id);};
+function page(name){["home","chat","modules","system"].forEach(function(p){byId(p).hidden=p!==name;});document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",String(b.dataset.page===name));});}
+function status(){byId("status").textContent=(active?"Sistema ativo":"Sistema em espera")+" • modo local";}
+function add(who,text){var msg=document.createElement("div"),b=document.createElement("b");msg.className="message";b.textContent=who+": ";msg.appendChild(b);msg.appendChild(document.createTextNode(text));var log=byId("log");log.appendChild(msg);while(log.children.length>20)log.removeChild(log.firstChild);log.scrollTop=log.scrollHeight;}
+function selectModule(name){page("modules");byId("detail").textContent=name+": "+(detailText[name]||"Módulo planejado, ainda sem integração ativa.");}
+document.querySelectorAll("[data-page]").forEach(function(b){b.addEventListener("click",function(){page(b.dataset.page);});});
+document.querySelectorAll("[data-module]").forEach(function(b){b.addEventListener("click",function(){selectModule(b.dataset.module);});});
+moduleNames.forEach(function(name){var b=document.createElement("button");b.textContent=name;b.addEventListener("click",function(){selectModule(name);});byId("module-grid").appendChild(b);});
+byId("start").onclick=function(){add("M.O.",reply("iniciar sistema"));status();page("chat");};
+byId("form").onsubmit=function(e){e.preventDefault();var input=byId("cmd"),s=input.value.trim();if(!s)return;add("Senhor",s);add("M.O.",reply(s));status();input.value="";};
+byId("help").onclick=function(){add("M.O.","Iniciar sistema • relatório de situação • modo empresarial • analise a situação • protocolo financeiro • modo investigação.");};
+byId("clear").onclick=function(){byId("log").textContent="";page("chat");};
+})();
+</script></body></html>
