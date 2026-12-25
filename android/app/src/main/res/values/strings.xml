@@ -3,10 +3,9 @@
     <string name="app_name">M.O. Intelligence</string>
     <string name="brand">M.O. INTELLIGENCE</string>
     <string name="tagline">PERSONAL INTELLIGENCE SYSTEM</string>
-    <string name="version_label">5.0 • ALFA 3</string>
-    <string name="status_idle">Sistema em espera • modo local</string>
-    <string name="status_active">Sistema ativo • modo local</string>
-    <string name="activated">Sistema ativado. M.O. Intelligence à disposição, Senhor.</string>
+    <string name="version_label">5.0 • ALFA 4</string>
+    <string name="status_idle">Sistema em espera</string>
+    <string name="status_active">Sistema ativo</string>
 
     <string name="tab_home">Central</string>
     <string name="tab_chat">Conversa</string>
@@ -19,18 +18,18 @@
     <string name="home_memory">Memória</string>
     <string name="home_security">Segurança</string>
     <string name="home_chat">Conversar</string>
-    <string name="home_note">Protótipo local • nenhuma conexão externa • histórico temporário</string>
+    <string name="home_note">Consultando a agenda…</string>
 
-    <string name="chat_title">Conversa local</string>
-    <string name="chat_note">Respostas programadas, sem IA generativa. Não digite informações sensíveis.</string>
+    <string name="chat_title">Conversa</string>
+    <string name="chat_note">IA não configurada: comandos locais. Configure em Sistema.</string>
     <string name="chat_empty">Aguardando comando, Senhor.</string>
-    <string name="chat_hint">Digite seu comando</string>
+    <string name="chat_hint">Digite ou toque em Falar</string>
     <string name="chat_send">Enviar</string>
     <string name="chat_help">Ver comandos</string>
     <string name="chat_clear">Limpar</string>
 
     <string name="modules_title">12 módulos</string>
-    <string name="modules_note">Módulos marcados como “Planejado” ainda não executam ações.</string>
+    <string name="modules_note">Todos funcionam sem internet, com dados guardados neste aparelho.</string>
 
     <string name="system_title">Sistema</string>
     <string name="profile_title">Perfil de desempenho</string>
@@ -44,11 +43,10 @@
     <string name="measuring">Medindo…</string>
     <string name="refresh">Medir de novo</string>
     <string name="share">Compartilhar relatório</string>
-    <string name="share_title">Compartilhar relatório</string>
     <string name="share_note">O relatório contém modelo, medições e falhas. Não inclui conversas nem dados pessoais.</string>
 
     <string name="selftest_title">Autoteste</string>
-    <string name="selftest_note">Verifica comandos, módulos, gravação e perfil, e percorre as telas 50 vezes. Leva cerca de 20 segundos.</string>
+    <string name="selftest_note">Verifica comandos, módulos, banco de dados e perfil, e percorre as telas 50 vezes. Leva cerca de 20 segundos.</string>
     <string name="selftest_button">Executar autoteste</string>
     <string name="selftest_never">Ainda não executado desde que o aplicativo foi aberto.</string>
     <string name="selftest_running">Autoteste em andamento: %1$d%%</string>
@@ -73,5 +71,25 @@
     <string name="safe_mode_text">O aplicativo falhou mais de uma vez em Performance e abriu em Lite por segurança. Para tentar de novo, escolha o perfil na tela Sistema.</string>
 
     <string name="close">Fechar</string>
-    <string name="open_screen">Abrir %1$s</string>
+
+    <string name="chat_note_ai">IA conectada. Ações sugeridas só acontecem com sua confirmação.</string>
+    <string name="chat_thinking">Pensando…</string>
+    <string name="chat_listening">Ouvindo… toque em Parar para concluir.</string>
+    <string name="chat_mic">Falar</string>
+    <string name="chat_stop">Parar</string>
+    <string name="save">Salvar</string>
+    <string name="ignore">Ignorar</string>
+    <string name="back">‹ Módulos</string>
+    <string name="empty_list">Nada registrado ainda.</string>
+
+    <string name="ai_title">Conexão com a IA</string>
+    <string name="ai_configure">Configurar conexão</string>
+    <string name="ai_test">Testar conexão</string>
+    <string name="ai_share">Enviar à IA os resumos de agenda, finanças e empresa</string>
+    <string name="ai_note">A conversa, as diretrizes e as memórias relacionadas à pergunta são enviadas ao seu servidor. O restante fica no aparelho.</string>
+    <string name="voice_always">Ler todas as respostas em voz alta</string>
+
+    <string name="channel_reminders">Lembretes e rotinas</string>
+    <string name="reminder_done">Concluir</string>
+    <string name="reminder_snooze">Adiar 10 min</string>
 </resources>

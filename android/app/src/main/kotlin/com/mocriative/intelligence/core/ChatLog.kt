@@ -2,9 +2,10 @@ package com.mocriative.intelligence.core
 
 enum class Author(val label: String) { USER("Senhor"), SYSTEM("M.O.") }
 
-data class Message(val id: Long, val author: Author, val text: String)
+/** [notice] marca avisos do aplicativo, como falhas de conexão: não são guardados nem enviados à IA. */
+data class Message(val id: Long, val author: Author, val text: String, val notice: Boolean = false)
 
-/** Conversa temporária, mantida só na memória do processo e com tamanho limitado. */
+/** Trecho da conversa exibido na tela, com tamanho limitado pelo perfil. */
 class ChatLog(limit: Int) {
     private val items = ArrayDeque<Message>()
     private var nextId = 0L
@@ -19,8 +20,10 @@ class ChatLog(limit: Int) {
 
     operator fun get(index: Int): Message = items[index]
 
-    fun add(author: Author, text: String) {
-        items.addLast(Message(nextId++, author, text))
+    fun toList(): List<Message> = items.toList()
+
+    fun add(author: Author, text: String, notice: Boolean = false) {
+        items.addLast(Message(nextId++, author, text, notice))
         trim()
     }
 

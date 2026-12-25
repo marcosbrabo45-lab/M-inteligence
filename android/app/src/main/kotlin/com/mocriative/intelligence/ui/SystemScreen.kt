@@ -1,18 +1,22 @@
 package com.mocriative.intelligence.ui
 
+import android.speech.SpeechRecognizer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.RadioGroup
 import android.widget.TextView
 import com.mocriative.intelligence.BuildConfig
 import com.mocriative.intelligence.R
+import com.mocriative.intelligence.cloud.CloudException
 import com.mocriative.intelligence.core.BatteryMath
 import com.mocriative.intelligence.core.BatteryResult
 import com.mocriative.intelligence.core.Format
 import com.mocriative.intelligence.core.ProfileMode
 import java.util.concurrent.Future
+import org.json.JSONException
 
 class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     Screen(host, inflater.inflate(R.layout.screen_system, parent, false)) {
@@ -25,6 +29,8 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     private val crash = view.findViewById<TextView>(R.id.system_crash)
     private val crashClear = view.findViewById<Button>(R.id.system_crash_clear)
     private val selfTest = view.findViewById<TextView>(R.id.system_selftest)
+    private val ai = view.findViewById<TextView>(R.id.system_ai)
+    private val aiTest = view.findViewById<Button>(R.id.system_ai_test)
     private var visible = false
     private var measurement: Future<*>? = null
 
@@ -35,9 +41,14 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
         group.check(idOf(app.settings.mode))
         group.setOnCheckedChangeListener { _, id -> host.selectProfile(modeOf(id)) }
 
+        view.findViewById<View>(R.id.system_ai_configure).setOnClickListener { ServerDialog.show(host, ::showAi) }
+        aiTest.setOnClickListener { testAi() }
+        check(R.id.system_ai_share, app.settings.shareSummaries) { app.settings.shareSummaries = it }
+        check(R.id.system_voice, app.settings.alwaysSpeak) { app.settings.alwaysSpeak = it }
+
         view.findViewById<View>(R.id.system_refresh).setOnClickListener { load() }
         view.findViewById<View>(R.id.system_selftest_button).setOnClickListener { host.startSelfTest() }
-        share.setOnClickListener { host.shareReport(fullReport()) }
+        share.setOnClickListener { host.share(fullReport()) }
         batteryButton.setOnClickListener { toggleBattery() }
         crashClear.setOnClickListener {
             app.crashLog.clear()
@@ -47,6 +58,7 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
 
     override fun onShow() {
         visible = true
+        showAi()
         showBattery()
         showCrash()
         selfTest.text = app.lastSelfTest ?: view.context.getString(R.string.selftest_never)
@@ -56,6 +68,36 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     override fun onHide() {
         visible = false
         measurement?.cancel(false)
+    }
+
+    private fun check(id: Int, value: Boolean, onChange: (Boolean) -> Unit) {
+        val box = view.findViewById<CheckBox>(id)
+        box.isChecked = value
+        box.setOnCheckedChangeListener { _, checked -> onChange(checked) }
+    }
+
+    private fun showAi() {
+        val ready = app.cloud.isReady
+        ai.text = if (ready) "Servidor: ${app.settings.serverUrl}" else "Não configurada. Os comandos locais continuam funcionando."
+        aiTest.isEnabled = ready
+    }
+
+    private fun testAi() {
+        aiTest.isEnabled = false
+        ai.text = "Testando…"
+        app.network.execute {
+            val result = try {
+                app.cloud.status()
+            } catch (error: CloudException) {
+                error.message.orEmpty()
+            } catch (_: JSONException) {
+                "O servidor devolveu uma resposta inválida."
+            }
+            view.post {
+                ai.text = result
+                aiTest.isEnabled = true
+            }
+        }
     }
 
     private fun load() {
@@ -81,6 +123,12 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
         appendLine()
         appendLine(report.text)
         appendLine()
+        appendLine("RECURSOS")
+        appendLine("IA configurada: ${yes(app.cloud.isReady)}")
+        appendLine("Reconhecimento de voz no aparelho: ${yes(SpeechRecognizer.isRecognitionAvailable(view.context))}")
+        appendLine("Notificações permitidas: ${yes(app.reminders.canNotify)}")
+        appendLine("Alarmes no horário exato: ${yes(app.reminders.isExact)}")
+        appendLine()
         appendLine("AUTOTESTE")
         appendLine(selfTest.text)
         appendLine()
@@ -92,6 +140,8 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
             append(it)
         }
     }
+
+    private fun yes(value: Boolean) = if (value) "sim" else "não"
 
     private fun toggleBattery() {
         val now = app.diagnostics.battery()

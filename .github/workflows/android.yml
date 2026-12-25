@@ -3,7 +3,7 @@ name: Android
 on:
   push:
     branches: ["claude/lucid-rubin-ngpyyw"]
-    paths: ["android/**", ".github/workflows/android.yml"]
+    paths: ["android/**", "backend/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,13 +32,34 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
+      - name: Testes do servidor de IA
+        run: node --test ../backend/worker.test.mjs
+
+      # Opcional: com os segredos, todo APK tem a mesma assinatura e atualiza o anterior sem perder dados (docs/INSTALAR.md).
+      - name: Preparar chave de assinatura
+        env:
+          MO_KEYSTORE_BASE64: ${{ secrets.MO_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$MO_KEYSTORE_BASE64" ]; then
+            echo "::notice title=Assinatura::Sem chave estável: para instalar este APK sobre outro, salve uma cópia dos dados e desinstale o anterior."
+            exit 0
+          fi
+          (umask 077; printf '%s' "$MO_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mo.p12")
+          echo "MO_KEYSTORE_FILE=$RUNNER_TEMP/mo.p12" >> "$GITHUB_ENV"
+
       - name: Testes, lint e APK
+        env:
+          MO_KEYSTORE_PASSWORD: ${{ secrets.MO_KEYSTORE_PASSWORD }}
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+
+      - name: Apagar chave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/mo.p12"
 
       - name: Conferir tamanho e assinatura
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "MO-Intelligence-alfa3-${GITHUB_RUN_NUMBER}.apk"
-          apk="MO-Intelligence-alfa3-${GITHUB_RUN_NUMBER}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "MO-Intelligence-alfa4-${GITHUB_RUN_NUMBER}.apk"
+          apk="MO-Intelligence-alfa4-${GITHUB_RUN_NUMBER}.apk"
           size=$(stat -c %s "$apk")
           (( size < 30 * 1024 * 1024 )) || { echo "::error::APK acima de 30 MB"; exit 1; }
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
@@ -53,7 +74,7 @@ jobs:
       # Sem compactar: o celular baixa o .apk diretamente, sem precisar abrir um .zip.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: android/MO-Intelligence-alfa3-*.apk
+          path: android/MO-Intelligence-alfa4-*.apk
           archive: false
           if-no-files-found: error
           retention-days: 30
@@ -70,7 +91,7 @@ jobs:
           # Mesma versão do Android do Galaxy J2 Core. O emulador não aceita menos de 1,5 GB de RAM nesta imagem.
           - { api: 27, arch: x86, target: google_apis, ram: 1536M }
           # Mesma versão do Android do Redmi Note 14S.
-          - { api: 35, arch: x86_64, target: google_apis, ram: 4096M }
+          - { api: 35, arch: x86_64, target: default, ram: 4096M }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -102,8 +123,11 @@ jobs:
           target: ${{ matrix.target }}
           ram-size: ${{ matrix.ram }}
           disable-animations: false
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
           working-directory: android
           script: |
+            mkdir -p medicoes; nohup adb logcat -v time '*:W' > medicoes/logcat.txt 2>&1 &
             ./gradlew :app:connectedDebugAndroidTest
             ./scripts/verificar-apk.sh apk/MO-Intelligence-*.apk medicoes
 

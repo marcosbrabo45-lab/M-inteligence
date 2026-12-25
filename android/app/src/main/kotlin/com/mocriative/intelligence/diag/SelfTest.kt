@@ -7,9 +7,14 @@ import com.mocriative.intelligence.core.Action
 import com.mocriative.intelligence.core.CommandContext
 import com.mocriative.intelligence.core.CommandEngine
 import com.mocriative.intelligence.core.Format
+import com.mocriative.intelligence.core.Memory
+import com.mocriative.intelligence.core.MemoryKind
 import com.mocriative.intelligence.core.Module
 import com.mocriative.intelligence.core.ProfileResolver
+import com.mocriative.intelligence.core.Record
+import com.mocriative.intelligence.core.RecordType
 import com.mocriative.intelligence.core.ScreenId
+import com.mocriative.intelligence.data.Database
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -34,6 +39,7 @@ class SelfTest(
         check("Comandos locais", commandsWork())
         check("12 módulos acessíveis", modulesWork())
         check("Gravação de preferências", app.settings.selfCheck())
+        check("Banco de dados e busca", databaseWorks())
         check("Perfil coerente com o aparelho", profileIsCoherent())
         // Uma volta de aquecimento antes da primeira leitura evita contar o carregamento inicial como vazamento.
         handler.post(::next)
@@ -89,6 +95,14 @@ class SelfTest(
 
     private fun modulesWork() = Module.entries.size == 12 &&
         Module.entries.all { interpret("abrir ${it.title}").action == Action.OpenModule(it) }
+
+    /** Usa um banco temporário na RAM; os dados do usuário não são tocados. */
+    private fun databaseWorks(): Boolean = Database(app, null).use { database ->
+        val id = database.save(Record(type = RecordType.TASK, title = "Verificação"))
+        database.save(Memory(kind = MemoryKind.FACT, text = "Reunião às terças"))
+        database.record(id)?.title == "Verificação" && database.searchRecords("verificacao").size == 1 &&
+            database.searchMemories(listOf("reuniao")).size == 1
+    }
 
     private fun profileIsCoherent() = app.decision == ProfileResolver.resolve(
         app.settings.mode, app.diagnostics.capability(), app.settings.crashes.safeMode,

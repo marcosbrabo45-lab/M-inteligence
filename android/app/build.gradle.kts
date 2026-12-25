@@ -17,8 +17,19 @@ android {
         minSdk = 27
         targetSdk = 36
         versionCode = ciBuild
-        versionName = "5.0.0-alfa3.$ciBuild"
+        versionName = "5.0.0-alfa4.$ciBuild"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        System.getenv("MO_KEYSTORE_FILE")?.let { path ->
+            create("stable") {
+                storeFile = file(path)
+                storePassword = System.getenv("MO_KEYSTORE_PASSWORD")
+                keyAlias = "mo"
+                keyPassword = System.getenv("MO_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -26,8 +37,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Chave de depuração: serve só para testes. A chave definitiva entra antes da etapa 2 (docs/PLANO.md).
-            signingConfig = signingConfigs.getByName("debug")
+            // Sem a chave estável, usa a de depuração do ambiente. Nenhuma chave fica no repositório.
+            signingConfig = signingConfigs.findByName("stable") ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -44,8 +55,8 @@ android {
         abortOnError = true
         checkReleaseBuilds = false
         textReport = true
-        // Atributos ignorados com segurança em versões antigas; versões de bibliotecas são fixadas de propósito.
-        disable += setOf("UnusedAttribute", "GradleDependency")
+        // Atributos ignorados com segurança em versões antigas; versões de bibliotecas são fixadas; o aplicativo só existe em português.
+        disable += setOf("UnusedAttribute", "GradleDependency", "SetTextI18n")
     }
 
     packaging {
@@ -63,6 +74,7 @@ kotlin {
 dependencies {
     // O aplicativo usa só o framework Android e a biblioteca padrão do Kotlin (meta de RAM no J2).
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303") // No aparelho, a implementação é a do Android.
     androidTestImplementation("androidx.test:core:1.7.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

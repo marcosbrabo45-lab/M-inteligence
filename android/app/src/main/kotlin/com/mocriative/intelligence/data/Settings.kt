@@ -8,7 +8,7 @@ import com.mocriative.intelligence.core.CrashState
 import com.mocriative.intelligence.core.ProfileMode
 import com.mocriative.intelligence.core.StartHistory
 
-/** Preferências locais. Não guarda conversas nem dados pessoais. */
+/** Preferências locais. O código do servidor fica em [Vault]; conversas e registros, em [Database]. */
 class Settings(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("mo_settings", Context.MODE_PRIVATE)
 
@@ -46,6 +46,28 @@ class Settings(context: Context) {
             editor.apply()
         }
 
+    var serverUrl: String
+        get() = prefs.getString(SERVER, "").orEmpty()
+        set(value) = prefs.edit().putString(SERVER, value).apply()
+
+    /** Envia à IA os resumos de agenda, finanças e empresa. Desligado até o usuário permitir. */
+    var shareSummaries: Boolean
+        get() = prefs.getBoolean(SHARE, false)
+        set(value) = prefs.edit().putBoolean(SHARE, value).apply()
+
+    /** Lê todas as respostas em voz alta; perguntas feitas por voz são sempre respondidas por voz. */
+    var alwaysSpeak: Boolean
+        get() = prefs.getBoolean(SPEAK, false)
+        set(value) = prefs.edit().putBoolean(SPEAK, value).apply()
+
+    var askedNotifications: Boolean
+        get() = prefs.getBoolean(ASKED, false)
+        set(value) = prefs.edit().putBoolean(ASKED, value).apply()
+
+    var lockEnabled: Boolean
+        get() = prefs.getBoolean(LOCK, false)
+        set(value) = prefs.edit().putBoolean(LOCK, value).apply()
+
     /** Grava e relê um valor de teste; usado pelo autoteste. */
     fun selfCheck(): Boolean {
         val token = System.nanoTime()
@@ -60,6 +82,11 @@ class Settings(context: Context) {
         const val STARTS = "cold_starts"
         const val BATTERY_PERCENT = "battery_percent"
         const val BATTERY_AT = "battery_at"
+        const val SERVER = "server_url"
+        const val SHARE = "share_summaries"
+        const val SPEAK = "always_speak"
+        const val LOCK = "lock"
+        const val ASKED = "asked_notifications"
         const val CHECK = "self_check"
     }
 }

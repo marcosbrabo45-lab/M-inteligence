@@ -1,65 +1,29 @@
 package com.mocriative.intelligence.core
 
-/** O que o módulo realmente entrega nesta versão. */
-enum class ModuleStatus(val label: String) {
-    AVAILABLE("Disponível"),
-    INFORMATIVE("Informativo"),
-    PLANNED("Planejado"),
-}
-
 /** Os 12 módulos originais do protótipo, na ordem original de `alpha2.html`. */
-enum class Module(val title: String, val status: ModuleStatus, val description: String) {
-    ASSISTANT(
-        "Assistente", ModuleStatus.AVAILABLE,
-        "Comandos locais na tela Conversa. A IA generativa ainda não está integrada.",
-    ),
-    PLANNING(
-        "Planejamento", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa.",
-    ),
+enum class Module(val title: String, val subtitle: String, val description: String, val types: List<RecordType> = emptyList()) {
+    ASSISTANT("Assistente", "Conversa e voz", "Conversa por texto ou voz, com comandos locais e IA na nuvem quando configurada."),
+    PLANNING("Planejamento", "Tarefas", "Tarefas com data e lembrete.", listOf(RecordType.TASK)),
     BUSINESS(
-        "Empresarial", ModuleStatus.INFORMATIVE,
-        "MO CRIATIVE • @mocriative047. Transformamos ideias em realidade. " +
-            "Revisões: impacto visual, perspectiva do contratante e potencial comercial.",
+        "Empresarial", "Clientes e propostas",
+        "MO CRIATIVE • @mocriative047. Transformamos ideias em realidade.",
+        listOf(RecordType.PROPOSAL, RecordType.CLIENT),
     ),
     FINANCE(
-        "Finanças", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa. " +
-            "Nenhuma compra ou investimento será feito sem sua autorização.",
+        "Finanças", "Receitas e despesas",
+        "Controle pessoal e da empresa. O aplicativo registra valores, mas não movimenta dinheiro.",
+        listOf(RecordType.TRANSACTION),
     ),
-    RESEARCH(
-        "Pesquisa", ModuleStatus.PLANNED,
-        "Módulo planejado. A pesquisa online ainda não está integrada.",
-    ),
-    MEMORY(
-        "Memória", ModuleStatus.PLANNED,
-        "A conversa é temporária e some quando o aplicativo é encerrado. " +
-            "A memória permanente privada ainda está em desenvolvimento.",
-    ),
-    ROUTINES(
-        "Rotinas", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa.",
-    ),
-    SECURITY(
-        "Segurança", ModuleStatus.INFORMATIVE,
-        "Ações externas, compras e investimentos exigem autorização. " +
-            "Esta versão não pede permissões e não acessa a internet. " +
-            "Não digite senhas nem chaves de API.",
-    ),
+    RESEARCH("Pesquisa", "Busca geral", "Busca em registros, memórias e conhecimentos importados."),
+    MEMORY("Memória", "O que devo lembrar", "Diretrizes, fatos e conhecimentos guardados neste aparelho."),
+    ROUTINES("Rotinas", "Automações", "Lembretes e resumos automáticos, mesmo sem internet.", listOf(RecordType.ROUTINE)),
+    SECURITY("Segurança", "Proteção e backup", "Bloqueio, privacidade, cópia de segurança e histórico de ações."),
     CREATIVITY(
-        "Criatividade", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa.",
+        "Criatividade", "MO CRIATIVE",
+        "Departamento Criativo Integrado: do briefing à entrega, com três avaliações de qualidade.",
+        listOf(RecordType.PIECE),
     ),
-    PROJECTS(
-        "Projetos", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa.",
-    ),
-    NOTES(
-        "Notas", ModuleStatus.PLANNED,
-        "Módulo planejado, ainda sem integração ativa.",
-    ),
-    DIAGNOSTICS(
-        "Diagnóstico", ModuleStatus.AVAILABLE,
-        "Medições reais deste aparelho, autoteste e relatório, na tela Sistema.",
-    ),
+    PROJECTS("Projetos", "Andamento", "Projetos com prazo e progresso das tarefas ligadas a eles.", listOf(RecordType.PROJECT)),
+    NOTES("Notas", "Anotações", "Notas livres, incluídas na busca geral.", listOf(RecordType.NOTE)),
+    DIAGNOSTICS("Diagnóstico", "Este aparelho", "Medições reais, autoteste e relatório, na tela Sistema."),
 }

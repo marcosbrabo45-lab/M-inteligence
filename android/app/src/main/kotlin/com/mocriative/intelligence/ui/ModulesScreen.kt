@@ -9,7 +9,6 @@ import android.widget.TextView
 import com.mocriative.intelligence.R
 import com.mocriative.intelligence.core.Action
 import com.mocriative.intelligence.core.Module
-import com.mocriative.intelligence.core.ModuleStatus
 
 class ModulesScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     Screen(host, inflater.inflate(R.layout.screen_modules, parent, false)) {
@@ -31,10 +30,7 @@ class ModulesScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
         card.tag = module.name
         card.findViewById<ImageView>(R.id.module_icon).setImageResource(module.icon)
         card.findViewById<TextView>(R.id.module_title).text = module.title
-        val status = card.findViewById<TextView>(R.id.module_status)
-        status.text = module.status.label
-        val color = if (module.status == ModuleStatus.PLANNED) R.color.mo_silver_dim else R.color.mo_gold
-        status.setTextColor(card.context.getColor(color))
+        card.findViewById<TextView>(R.id.module_status).text = module.subtitle
         card.setOnClickListener { host.perform(Action.OpenModule(module)) }
         cards += card
         return card

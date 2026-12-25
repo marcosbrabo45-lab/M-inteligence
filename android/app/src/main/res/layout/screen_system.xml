@@ -42,6 +42,30 @@
                 android:text="@string/profile_performance" />
         </RadioGroup>
 
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/ai_title" />
+
+        <TextView android:id="@+id/system_ai" style="@style/MO.Body" android:accessibilityLiveRegion="polite" />
+
+        <Button android:id="@+id/system_ai_configure" style="@style/MO.Button" android:text="@string/ai_configure" />
+
+        <Button android:id="@+id/system_ai_test" style="@style/MO.Button" android:text="@string/ai_test" />
+
+        <CheckBox
+            android:id="@+id/system_ai_share"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/ai_share" />
+
+        <CheckBox
+            android:id="@+id/system_voice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/voice_always" />
+
+        <TextView style="@style/MO.Body" android:text="@string/ai_note" android:textColor="@color/mo_silver_dim" android:textSize="12sp" />
+
         <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/diagnostics_title" />
 
         <TextView android:id="@+id/system_report" style="@style/MO.Body" android:textIsSelectable="true" />

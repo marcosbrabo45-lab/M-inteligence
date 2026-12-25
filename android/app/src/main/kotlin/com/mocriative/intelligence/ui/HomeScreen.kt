@@ -4,9 +4,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import com.mocriative.intelligence.R
 import com.mocriative.intelligence.core.Action
 import com.mocriative.intelligence.core.Module
+import com.mocriative.intelligence.core.RoutineAction
 import com.mocriative.intelligence.core.ScreenId
 
 class HomeScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
@@ -27,6 +29,8 @@ class HomeScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     }
 
     override fun onShow() {
+        val note = view.findViewById<TextView>(R.id.home_note)
+        host.app.io({ host.app.conversation.summary(RoutineAction.DAY) }) { note.text = it }
         if (host.animated) logo.shine()
     }
 

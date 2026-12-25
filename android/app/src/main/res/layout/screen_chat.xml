@@ -11,8 +11,10 @@
     <TextView style="@style/MO.Title" android:accessibilityHeading="true" android:text="@string/chat_title" />
 
     <TextView
+        android:id="@+id/chat_note"
         style="@style/MO.Body"
         android:layout_marginTop="4dp"
+        android:accessibilityLiveRegion="polite"
         android:text="@string/chat_note"
         android:textColor="@color/mo_silver_dim"
         android:textSize="12sp" />
@@ -44,6 +46,12 @@
     </FrameLayout>
 
     <LinearLayout
+        android:id="@+id/chat_proposals"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -53,6 +61,14 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:text="@string/chat_help" />
+
+        <Button
+            android:id="@+id/chat_mic"
+            style="@style/MO.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/chat_mic" />
 
         <Button
             android:id="@+id/chat_clear"
@@ -77,10 +93,13 @@
             android:hint="@string/chat_hint"
             android:imeOptions="actionSend|flagNoExtractUi"
             android:importantForAutofill="no"
-            android:inputType="textCapSentences"
-            android:maxLength="500"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="2000"
+            android:maxLines="4"
             android:minHeight="48dp"
             android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
             android:paddingEnd="12dp"
             android:textColor="@color/mo_silver_light"
             android:textSize="16sp" />

@@ -13,7 +13,10 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.mocriative.intelligence.core.Module
 import com.mocriative.intelligence.core.Profile
 import com.mocriative.intelligence.core.ProfileMode
+import com.mocriative.intelligence.core.Record
+import com.mocriative.intelligence.core.RecordType
 import com.mocriative.intelligence.ui.MainActivity
+import com.mocriative.intelligence.ui.RecordEditor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -29,7 +32,7 @@ class AppTest {
     fun reset() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             app.selectMode(ProfileMode.AUTO)
-            app.chat.clear()
+            app.conversation.clear()
             app.lastSelfTest = null
         }
     }
@@ -45,10 +48,48 @@ class AppTest {
         it.findViewById<View>(R.id.chat_send).performClick()
     }
 
+    /** Espera a fila do banco e as atualizações de tela que ela agenda. */
+    private fun settle() {
+        app.background.submit {}.get()
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+    }
+
     @Test
-    fun naoPedePermissoes() {
+    fun pedeSoAsPermissoesDocumentadas() {
         val info = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
-        assertEquals(emptyList<String>(), info.requestedPermissions.orEmpty().filter { it.startsWith("android.") })
+        assertEquals(
+            setOf("INTERNET", "RECORD_AUDIO", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM"),
+            info.requestedPermissions.orEmpty().filter { it.startsWith("android.permission.") }
+                .map { it.removePrefix("android.permission.") }.filter { it != "REORDER_TASKS" }.toSet(),
+        )
+    }
+
+    @Test
+    fun registraDespesaPelaConversaEGuardaNoBanco() = launch { scenario ->
+        val before = app.database.records(RecordType.TRANSACTION).map { it.id }.toSet()
+        scenario.click(R.id.tab_chat)
+        scenario.send("gastei 12,50 no mercado")
+        settle()
+        val saved = app.database.records(RecordType.TRANSACTION).single { it.id !in before }
+        assertEquals(1_250L, saved.amountCents)
+        settle()
+        assertTrue(app.chat[app.chat.size - 1].text, app.chat[app.chat.size - 1].text.contains("12,50"))
+        app.database.deleteRecord(saved.id)
+    }
+
+    @Test
+    fun semIaExplicaComoConfigurar() = launch { scenario ->
+        scenario.click(R.id.tab_chat)
+        scenario.send("me dê uma ideia de campanha")
+        assertTrue(app.chat[app.chat.size - 1].text.contains("configure a IA"))
+    }
+
+    @Test
+    fun abreFormularioDeCadaTipo() = launch { scenario ->
+        RecordType.entries.forEach { type ->
+            scenario.onActivity { RecordEditor(it, Record(type = type, title = "")) {}.show() }
+            settle()
+        }
     }
 
     @Test
@@ -70,6 +111,8 @@ class AppTest {
             scenario.onActivity {
                 it.findViewById<View>(R.id.root).findViewWithTag<View>(module.name).performClick()
             }
+            settle()
+            scenario.click(R.id.tab_modules)
         }
     }
 
