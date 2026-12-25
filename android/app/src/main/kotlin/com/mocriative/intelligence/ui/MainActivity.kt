@@ -428,7 +428,8 @@ class MainActivity : Activity(), Host, Conversation.Listener {
         val mode = display.mode
         val best = display.supportedModes
             .filter { it.physicalWidth == mode.physicalWidth && it.physicalHeight == mode.physicalHeight }
-            .maxByOrNull { it.refreshRate } ?: return
+            .maxByOrNull { it.refreshRate }
+        if (best == null || best.refreshRate <= mode.refreshRate) return // Já está na maior taxa.
         window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
     }
 

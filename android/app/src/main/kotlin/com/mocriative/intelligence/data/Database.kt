@@ -16,7 +16,8 @@ import com.mocriative.intelligence.core.Repeat
 import com.mocriative.intelligence.core.Scope
 
 /** Armazenamento privado do aplicativo. Todas as consultas usam parâmetros, nunca texto concatenado. */
-class Database(context: Context, name: String? = "mo.db") : SQLiteOpenHelper(context, name, null, VERSION) {
+// AutoCloseable é declarado aqui porque o SQLiteOpenHelper só o implementa a partir do Android 10.
+class Database(context: Context, name: String? = "mo.db") : SQLiteOpenHelper(context, name, null, VERSION), AutoCloseable {
 
     override fun onConfigure(db: SQLiteDatabase) {
         // Protege contra perda de dados se o processo for encerrado durante uma gravação.

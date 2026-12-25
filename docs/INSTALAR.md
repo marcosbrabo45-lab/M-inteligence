@@ -7,7 +7,7 @@ O APK é uma **versão de testes**, compilada pelo GitHub Actions.
 1. No navegador do celular, entre na sua conta em `github.com`. O GitHub exige login para baixar.
 2. Abra <https://github.com/marcosbrabo45-lab/M-inteligence/actions/workflows/android.yml>.
 3. Toque na execução mais recente com ✓ verde.
-4. Role até **Artifacts** e toque em `MO-Intelligence-alfa3-N.apk`.
+4. Role até **Artifacts** e toque em `MO-Intelligence-alfa4-N.apk`.
 
 Se a lista **Artifacts** não aparecer, ative **Site para computador** no menu do navegador. Se o link abrir o aplicativo do GitHub, mantenha o dedo sobre ele e escolha abrir no navegador.
 
@@ -24,11 +24,25 @@ O Play Protect pode avisar que não conhece o desenvolvedor. Isso é esperado em
 
 Em aparelhos Xiaomi, o HyperOS pode exibir uma contagem regressiva e avisos adicionais.
 
-## Atualizar
+## Atualizar sem perder dados
 
-Nesta fase, cada compilação é assinada com uma chave temporária diferente. Por isso, **desinstale a versão anterior antes de instalar a nova**. O único conteúdo perdido são o perfil escolhido e o histórico de medições.
+Enquanto não houver uma assinatura estável, cada compilação usa uma chave diferente e o Android recusa instalar uma sobre a outra ("App não instalado"). **Desinstalar apaga seus registros.** Por isso:
 
-Se aparecer "App não instalado", esse é o motivo mais provável.
+1. No aplicativo, abra **Segurança → Salvar cópia** e guarde o arquivo.
+2. Desinstale a versão anterior e instale a nova.
+3. Abra **Segurança → Restaurar cópia** e escolha o arquivo.
+4. Configure de novo a conexão com a IA. O código de acesso não faz parte da cópia.
+
+A versão Alfa 3 não guardava registros; ao sair dela, basta desinstalar.
+
+### Assinatura estável
+
+Com dois segredos no GitHub, os próximos APKs passam a atualizar o anterior sem desinstalar. A chave é criada com `android/scripts/criar-chave.sh`, em um ambiente de confiança, e **nunca** deve ser colocada no repositório. Depois, em **Settings → Secrets and variables → Actions** do repositório, crie:
+
+- `MO_KEYSTORE_BASE64`: o conteúdo do arquivo gerado
+- `MO_KEYSTORE_PASSWORD`: a senha escolhida
+
+Guarde uma cópia da chave e da senha: sem elas, volta a ser necessário desinstalar.
 
 ## Testar e enviar os resultados
 

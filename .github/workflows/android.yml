@@ -92,6 +92,9 @@ jobs:
           - { api: 27, arch: x86, target: google_apis, ram: 1536M }
           # Mesma versão do Android do Redmi Note 14S.
           - { api: 35, arch: x86_64, target: default, ram: 4096M }
+          # Versões vizinhas, para distinguir falhas do aplicativo de falhas de uma imagem do emulador.
+          - { api: 34, arch: x86_64, target: default, ram: 4096M }
+          - { api: 36, arch: x86_64, target: google_apis, ram: 4096M }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -130,6 +133,14 @@ jobs:
             mkdir -p medicoes; nohup adb logcat -v time '*:W' > medicoes/logcat.txt 2>&1 &
             ./gradlew :app:connectedDebugAndroidTest
             ./scripts/verificar-apk.sh apk/MO-Intelligence-*.apk medicoes
+
+      - name: Causa da falha
+        if: failure()
+        run: |
+          echo "--- Falhas do aplicativo no Android"
+          grep -aE "AndroidRuntime|FATAL|Fatal signal|DEBUG  " medicoes/logcat.txt | tail -60 || true
+          echo "--- Queda do processo do emulador"
+          sudo dmesg | grep -iE "qemu|emulator|segfault|oom|killed" | tail -20 || true
 
       - name: Resumo
         if: always()
