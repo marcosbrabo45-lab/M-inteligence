@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/MO.Title" android:accessibilityHeading="true" android:text="@string/system_title" />
+
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/profile_title" />
+
+        <TextView android:id="@+id/system_profile_reason" style="@style/MO.Body" />
+
+        <RadioGroup
+            android:id="@+id/system_profile_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/profile_auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/profile_auto" />
+
+            <RadioButton
+                android:id="@+id/profile_lite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/profile_lite" />
+
+            <RadioButton
+                android:id="@+id/profile_performance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/profile_performance" />
+        </RadioGroup>
+
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/diagnostics_title" />
+
+        <TextView android:id="@+id/system_report" style="@style/MO.Body" android:textIsSelectable="true" />
+
+        <Button android:id="@+id/system_refresh" style="@style/MO.Button" android:text="@string/refresh" />
+
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/selftest_title" />
+
+        <TextView style="@style/MO.Body" android:text="@string/selftest_note" android:textColor="@color/mo_silver_dim" />
+
+        <TextView android:id="@+id/system_selftest" style="@style/MO.Body" />
+
+        <Button android:id="@+id/system_selftest_button" style="@style/MO.Button" android:text="@string/selftest_button" />
+
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/battery_title" />
+
+        <TextView android:id="@+id/system_battery" style="@style/MO.Body" />
+
+        <Button android:id="@+id/system_battery_button" style="@style/MO.Button" />
+
+        <TextView style="@style/MO.Section" android:accessibilityHeading="true" android:text="@string/crash_title" />
+
+        <TextView android:id="@+id/system_crash" style="@style/MO.Body" android:textIsSelectable="true" />
+
+        <Button android:id="@+id/system_crash_clear" style="@style/MO.Button" android:text="@string/crash_clear" />
+
+        <TextView
+            style="@style/MO.Body"
+            android:layout_marginTop="24dp"
+            android:text="@string/share_note"
+            android:textColor="@color/mo_silver_dim"
+            android:textSize="12sp" />
+
+        <Button android:id="@+id/system_share" style="@style/MO.Button.Primary" android:text="@string/share" />
+    </LinearLayout>
+</ScrollView>

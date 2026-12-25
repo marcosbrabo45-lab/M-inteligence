@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pontos em que os perfis Lite e Performance diferem no visual. -->
+    <attr name="moCard" format="reference" />
+    <attr name="moPrimary" format="reference" />
+    <attr name="moElevation" format="dimension" />
+</resources>

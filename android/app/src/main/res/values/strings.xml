@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <string name="app_name">M.O. Intelligence</string>
+    <string name="brand">M.O. INTELLIGENCE</string>
+    <string name="tagline">PERSONAL INTELLIGENCE SYSTEM</string>
+    <string name="version_label">5.0 • ALFA 3</string>
+    <string name="status_idle">Sistema em espera • modo local</string>
+    <string name="status_active">Sistema ativo • modo local</string>
+    <string name="activated">Sistema ativado. M.O. Intelligence à disposição, Senhor.</string>
+
+    <string name="tab_home">Central</string>
+    <string name="tab_chat">Conversa</string>
+    <string name="tab_modules">Módulos</string>
+    <string name="tab_system">Sistema</string>
+
+    <string name="home_greeting">À disposição, Senhor.</string>
+    <string name="home_start">Iniciar sistema</string>
+    <string name="home_business">MO CRIATIVE</string>
+    <string name="home_memory">Memória</string>
+    <string name="home_security">Segurança</string>
+    <string name="home_chat">Conversar</string>
+    <string name="home_note">Protótipo local • nenhuma conexão externa • histórico temporário</string>
+
+    <string name="chat_title">Conversa local</string>
+    <string name="chat_note">Respostas programadas, sem IA generativa. Não digite informações sensíveis.</string>
+    <string name="chat_empty">Aguardando comando, Senhor.</string>
+    <string name="chat_hint">Digite seu comando</string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_help">Ver comandos</string>
+    <string name="chat_clear">Limpar</string>
+
+    <string name="modules_title">12 módulos</string>
+    <string name="modules_note">Módulos marcados como “Planejado” ainda não executam ações.</string>
+
+    <string name="system_title">Sistema</string>
+    <string name="profile_title">Perfil de desempenho</string>
+    <string name="profile_auto">Automático</string>
+    <string name="profile_lite">Lite: leve e econômico</string>
+    <string name="profile_performance">Performance: visual completo</string>
+    <string name="profile_reason">Em uso: %1$s (%2$s).</string>
+    <string name="profile_applied">Perfil em uso: %1$s</string>
+    <string name="profile_risky">Perfil em uso: %1$s. Este aparelho tem pouca RAM e pode ficar lento.</string>
+    <string name="diagnostics_title">Diagnóstico do aparelho</string>
+    <string name="measuring">Medindo…</string>
+    <string name="refresh">Medir de novo</string>
+    <string name="share">Compartilhar relatório</string>
+    <string name="share_title">Compartilhar relatório</string>
+    <string name="share_note">O relatório contém modelo, medições e falhas. Não inclui conversas nem dados pessoais.</string>
+
+    <string name="selftest_title">Autoteste</string>
+    <string name="selftest_note">Verifica comandos, módulos, gravação e perfil, e percorre as telas 50 vezes. Leva cerca de 20 segundos.</string>
+    <string name="selftest_button">Executar autoteste</string>
+    <string name="selftest_never">Ainda não executado desde que o aplicativo foi aberto.</string>
+    <string name="selftest_running">Autoteste em andamento: %1$d%%</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="battery_title">Medição de bateria</string>
+    <string name="battery_hint">Compara a carga entre dois momentos. Mede o aparelho inteiro, não só o aplicativo.</string>
+    <string name="battery_start">Iniciar medição</string>
+    <string name="battery_stop">Encerrar medição</string>
+    <string name="battery_running">Medição iniciada com %1$d%% de carga. Não carregue o aparelho até encerrar.</string>
+    <string name="battery_result" tools:ignore="PluralsCandidate">Consumo do aparelho: %1$d%% em %2$d min (%3$s%% por hora).</string>
+    <string name="battery_invalid">Medição descartada: %1$s.</string>
+    <string name="battery_charging">o aparelho está carregando</string>
+    <string name="battery_unplug">Desconecte o carregador antes de iniciar.</string>
+    <string name="battery_unavailable">O aparelho não informou o nível da bateria.</string>
+
+    <string name="crash_title">Última falha</string>
+    <string name="crash_none">Nenhuma falha registrada.</string>
+    <string name="crash_clear">Apagar registro</string>
+
+    <string name="safe_mode_title">Modo Lite ativado</string>
+    <string name="safe_mode_text">O aplicativo falhou mais de uma vez em Performance e abriu em Lite por segurança. Para tentar de novo, escolha o perfil na tela Sistema.</string>
+
+    <string name="close">Fechar</string>
+    <string name="open_screen">Abrir %1$s</string>
+</resources>

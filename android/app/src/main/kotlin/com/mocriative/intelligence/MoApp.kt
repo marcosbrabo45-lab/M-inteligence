@@ -1,0 +1,95 @@
+package com.mocriative.intelligence
+
+import android.app.Application
+import android.os.Process
+import android.os.SystemClock
+import com.mocriative.intelligence.core.ChatLog
+import com.mocriative.intelligence.core.CrashState
+import com.mocriative.intelligence.core.DeviceCapability
+import com.mocriative.intelligence.core.Profile
+import com.mocriative.intelligence.core.ProfileDecision
+import com.mocriative.intelligence.core.ProfileMode
+import com.mocriative.intelligence.core.ProfileResolver
+import com.mocriative.intelligence.data.Settings
+import com.mocriative.intelligence.diag.CrashLog
+import com.mocriative.intelligence.diag.Diagnostics
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+
+/** Estado do processo: perfil, conversa temporária e registro de falhas. */
+class MoApp : Application() {
+    lateinit var settings: Settings
+        private set
+    lateinit var diagnostics: Diagnostics
+        private set
+    lateinit var crashLog: CrashLog
+        private set
+    lateinit var decision: ProfileDecision
+        private set
+
+    val chat = ChatLog(Profile.LITE.chatLimit)
+    val background: ExecutorService by lazy(LazyThreadSafetyMode.NONE) { Executors.newSingleThreadExecutor() }
+
+    var systemActive = false
+    var lastSelfTest: String? = null
+    var safeModeNoticePending = false
+
+    private lateinit var capability: DeviceCapability
+    private var createdAt = 0L
+    private var coldStartPending = true
+
+    override fun onCreate() {
+        super.onCreate()
+        createdAt = SystemClock.uptimeMillis()
+        settings = Settings(this)
+        diagnostics = Diagnostics(this)
+        crashLog = CrashLog(this)
+        capability = diagnostics.capability()
+        resolveProfile()
+        safeModeNoticePending = settings.crashes.safeMode && settings.mode != ProfileMode.LITE
+        installCrashHandler()
+    }
+
+    /** Uma escolha manual também encerra a proteção contra falhas. */
+    fun selectMode(mode: ProfileMode) {
+        settings.mode = mode
+        settings.crashes = CrashState()
+        safeModeNoticePending = false
+        resolveProfile()
+    }
+
+    private fun resolveProfile() {
+        decision = ProfileResolver.resolve(settings.mode, capability, settings.crashes.safeMode)
+        chat.limit = decision.profile.chatLimit
+    }
+
+    /** Evita registrar como partida a frio um processo que já estava vivo antes da tela. */
+    fun onActivityCreated() {
+        if (SystemClock.uptimeMillis() - createdAt > MAX_GAP_MILLIS) coldStartPending = false
+    }
+
+    fun onFirstFrame() {
+        if (!coldStartPending) return
+        coldStartPending = false
+        val elapsed = SystemClock.uptimeMillis() - Process.getStartUptimeMillis()
+        settings.starts = settings.starts.plus(elapsed)
+    }
+
+    private fun installCrashHandler() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            try {
+                crashLog.write(error)
+                settings.crashes = settings.crashes.afterCrash(decision.profile, System.currentTimeMillis())
+            } catch (_: Exception) {
+                // O registro nunca pode impedir o encerramento normal da falha.
+            } finally {
+                previous?.uncaughtException(thread, error)
+            }
+        }
+    }
+
+    private companion object {
+        const val MAX_GAP_MILLIS = 2_000L
+    }
+}

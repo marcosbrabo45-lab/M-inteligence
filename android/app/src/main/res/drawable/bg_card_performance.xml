@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/mo_ripple">
+    <item>
+        <shape>
+            <gradient android:angle="315" android:endColor="@color/mo_surface" android:startColor="@color/mo_surface_high" />
+            <corners android:radius="10dp" />
+            <stroke android:width="1dp" android:color="@color/mo_outline" />
+        </shape>
+    </item>
+</ripple>

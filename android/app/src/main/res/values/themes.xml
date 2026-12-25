@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MO" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/mo_black</item>
+        <item name="android:colorPrimaryDark">@color/mo_black</item>
+        <item name="android:colorAccent">@color/mo_gold</item>
+        <item name="android:colorBackground">@color/mo_black</item>
+        <item name="android:colorControlHighlight">@color/mo_ripple</item>
+        <item name="android:textColorPrimary">@color/mo_silver_light</item>
+        <item name="android:textColorSecondary">@color/mo_silver</item>
+        <item name="android:textColorHint">@color/mo_silver_dim</item>
+        <item name="android:statusBarColor">@color/mo_black</item>
+        <item name="android:navigationBarColor">@color/mo_black</item>
+        <item name="android:windowBackground">@color/mo_black</item>
+        <item name="android:alertDialogTheme">@style/Theme.MO.Dialog</item>
+        <item name="moCard">@drawable/bg_card</item>
+        <item name="moPrimary">@drawable/bg_primary</item>
+        <item name="moElevation">0dp</item>
+    </style>
+
+    <style name="Theme.MO.Lite" />
+
+    <style name="Theme.MO.Performance">
+        <item name="android:windowBackground">@drawable/bg_window_performance</item>
+        <item name="moCard">@drawable/bg_card_performance</item>
+        <item name="moPrimary">@drawable/bg_primary_performance</item>
+        <item name="moElevation">4dp</item>
+    </style>
+
+    <style name="Theme.MO.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/mo_gold</item>
+        <item name="android:colorBackground">@color/mo_surface_high</item>
+        <item name="android:textColorPrimary">@color/mo_silver_light</item>
+    </style>
+
+    <style name="MO.Button" parent="android:Widget.Material.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:background">?attr/moCard</item>
+        <item name="android:textColor">@color/button_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">?attr/moElevation</item>
+    </style>
+
+    <style name="MO.Button.Primary">
+        <item name="android:background">?attr/moPrimary</item>
+        <item name="android:textColor">@color/mo_black</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MO.Tab" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:background">@drawable/bg_tab</item>
+        <item name="android:textColor">@color/tab_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">10sp</item>
+        <item name="android:autoSizeMaxTextSize">14sp</item>
+    </style>
+
+    <style name="MO.Title" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mo_gold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MO.Section" parent="MO.Title">
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="MO.Body" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textColor">@color/mo_silver</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

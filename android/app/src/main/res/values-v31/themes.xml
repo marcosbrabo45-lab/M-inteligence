@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela de abertura do sistema: aparece só na janela inicial, antes do tema do perfil. -->
+    <style name="Theme.MO.Splash" parent="Theme.MO">
+        <item name="android:windowSplashScreenBackground">@color/mo_black</item>
+    </style>
+</resources>

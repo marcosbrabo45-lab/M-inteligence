@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta original do protótipo web, com a prata em três tons. -->
+    <color name="mo_black">#080A0F</color>
+    <color name="mo_surface">#14171D</color>
+    <color name="mo_surface_high">#1E222B</color>
+    <color name="mo_gold">#E7C785</color>
+    <color name="mo_gold_light">#F6E3B4</color>
+    <color name="mo_gold_dark">#C49A4A</color>
+    <color name="mo_silver_light">#E8EAEE</color>
+    <color name="mo_silver">#C0C0C0</color>
+    <color name="mo_silver_dim">#A3A8B2</color>
+    <color name="mo_outline">#6E6857</color>
+    <color name="mo_ripple">#33E7C785</color>
+</resources>
