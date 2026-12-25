@@ -28,9 +28,9 @@ say "Abertura a frio (pior de 10): $worst ms"
 
 # Toca no elemento cujo atributo de texto contém o trecho indicado (aspas delimitam o texto inteiro), localizado pela árvore de acessibilidade.
 tap() {
-  adb shell uiautomator dump /sdcard/tela.xml >/dev/null
+  adb shell uiautomator dump /data/local/tmp/tela.xml >/dev/null
   local point
-  point="$(adb shell cat /sdcard/tela.xml | tr '>' '\n' | grep -F "$1" | head -1 |
+  point="$(adb shell cat /data/local/tmp/tela.xml | tr '>' '\n' | grep -F "$1" | head -1 |
     sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' |
     awk 'NF == 4 {print int(($1 + $3) / 2), int(($2 + $4) / 2)}')"
   [ -n "$point" ] || { say "FALHA: elemento não encontrado na tela: $1"; exit 1; }

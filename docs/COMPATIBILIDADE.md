@@ -47,6 +47,17 @@ Economia de bateria ou animações desativadas no sistema suspendem as animaçõ
 
 O emulador de Android 8.1 exige pelo menos 1,5 GB de RAM. Por isso, ele não reproduz o 1 GB do J2 Core, e o comportamento com pouca memória só pode ser comprovado no aparelho.
 
+### Resultados de 25/12/2026, em emulador sem aceleração
+
+| Verificação | Android 8.1 (1,5 GB) | Android 15 (4 GB) |
+|---|---|---|
+| Abertura do aplicativo | Aprovada | Aprovada (uma vez) |
+| Perfil automático | Lite | Performance |
+| 6 testes de interface | Aprovados | **Inconclusivos**: o emulador ficou instável |
+| Pior de 10 aberturas a frio | 3,99 s | Não medida |
+| 1.000 eventos aleatórios | Sem falhas | Não executado |
+| RAM após uso (PSS total) | 17 MB | Não medida |
+
 ## Roteiro no aparelho real, sem computador
 
 | Área | Passos | Aprovado quando |
