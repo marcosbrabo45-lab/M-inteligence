@@ -80,7 +80,7 @@ jobs:
           retention-days: 30
 
   emulador:
-    name: Emulador API ${{ matrix.api }}
+    name: Emulador API ${{ matrix.api }} ${{ matrix.options }}${{ matrix.build }}
     needs: apk
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -90,11 +90,10 @@ jobs:
         include:
           # Mesma versão do Android do Galaxy J2 Core. O emulador não aceita menos de 1,5 GB de RAM nesta imagem.
           - { api: 27, arch: x86, target: google_apis, ram: 1536M }
-          # Mesma versão do Android do Redmi Note 14S.
-          - { api: 35, arch: x86_64, target: default, ram: 4096M }
-          # Versões vizinhas, para distinguir falhas do aplicativo de falhas de uma imagem do emulador.
           - { api: 34, arch: x86_64, target: default, ram: 4096M }
-          - { api: 36, arch: x86_64, target: google_apis, ram: 4096M }
+          # Mesma versão do Android do Redmi Note 14S.
+          - { api: 35, arch: x86_64, target: default, ram: 4096M, options: "-feature -Vulkan" }
+          - { api: 35, arch: x86_64, target: default, ram: 4096M, build: "12414864" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -127,7 +126,8 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: false
           cores: 4
-          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none ${{ matrix.options }}
+          emulator-build: ${{ matrix.build }}
           working-directory: android
           script: |
             mkdir -p medicoes; nohup adb logcat -v time '*:W' > medicoes/logcat.txt 2>&1 &
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: medicoes-api${{ matrix.api }}
+          name: medicoes-api${{ matrix.api }}${{ matrix.build }}
           path: |
             android/medicoes
             android/app/build/reports/androidTests

@@ -48,7 +48,11 @@ class MoApp : Application() {
     private val main = Handler(Looper.getMainLooper())
 
     var systemActive = false
+
+    /** Bloqueio do aplicativo. Fica no processo porque a tela pode ser destruída e recriada. */
     var unlocked = false
+    var hiddenAt = 0L
+
     var lastSelfTest: String? = null
     var safeModeNoticePending = false
 

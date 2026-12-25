@@ -56,7 +56,6 @@ class MainActivity : Activity(), Host, Conversation.Listener {
     private var backCallback: Any? = null
     private var module: ModuleScreen? = null
     private var afterMicrophone: (() -> Unit)? = null
-    private var stoppedAt = 0L
     private var unlocking = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,7 +110,7 @@ class MainActivity : Activity(), Host, Conversation.Listener {
         if (selfTest != null) stopSelfTest()
         (screens[ScreenId.CHAT] as ChatScreen?)?.onHide()
         app.voice.release()
-        if (!unlocking && !isChangingConfigurations) stoppedAt = SystemClock.elapsedRealtime()
+        if (!unlocking && !isChangingConfigurations) app.hiddenAt = SystemClock.elapsedRealtime()
         super.onStop()
     }
 
@@ -334,8 +333,8 @@ class MainActivity : Activity(), Host, Conversation.Listener {
     /** Volta a pedir a senha depois de um minuto fora do aplicativo. */
     private fun locked(): Boolean {
         if (!app.settings.lockEnabled) return false
-        if (stoppedAt != 0L && SystemClock.elapsedRealtime() - stoppedAt > LOCK_AFTER_MILLIS) app.unlocked = false
-        stoppedAt = 0L
+        if (app.hiddenAt != 0L && SystemClock.elapsedRealtime() - app.hiddenAt > LOCK_AFTER_MILLIS) app.unlocked = false
+        app.hiddenAt = 0L
         return !app.unlocked
     }
 
