@@ -12,6 +12,7 @@ import com.mocriative.intelligence.core.BatteryMath
 import com.mocriative.intelligence.core.BatteryResult
 import com.mocriative.intelligence.core.Format
 import com.mocriative.intelligence.core.ProfileMode
+import java.util.concurrent.Future
 
 class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     Screen(host, inflater.inflate(R.layout.screen_system, parent, false)) {
@@ -25,6 +26,7 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
     private val crashClear = view.findViewById<Button>(R.id.system_crash_clear)
     private val selfTest = view.findViewById<TextView>(R.id.system_selftest)
     private var visible = false
+    private var measurement: Future<*>? = null
 
     init {
         view.findViewById<TextView>(R.id.system_profile_reason).text =
@@ -53,6 +55,7 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
 
     override fun onHide() {
         visible = false
+        measurement?.cancel(false)
     }
 
     private fun load() {
@@ -61,7 +64,8 @@ class SystemScreen(host: Host, inflater: LayoutInflater, parent: ViewGroup) :
         val refreshRate = view.display?.refreshRate ?: 0f
         val decision = app.decision
         val mode = app.settings.mode
-        app.background.execute {
+        measurement?.cancel(false)
+        measurement = app.background.submit {
             val text = app.diagnostics.report(BuildConfig.VERSION_NAME, mode, decision, app.settings.starts, refreshRate)
             view.post {
                 if (visible) {

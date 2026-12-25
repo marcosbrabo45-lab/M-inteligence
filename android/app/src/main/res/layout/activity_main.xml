@@ -71,7 +71,7 @@
         android:id="@+id/selftest_overlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#CC080A0F"
+        android:background="#F2080A0F"
         android:clickable="true"
         android:elevation="16dp"
         android:focusable="true"

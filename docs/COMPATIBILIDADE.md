@@ -43,7 +43,9 @@ Economia de bateria ou animações desativadas no sistema suspendem as animaçõ
 | Onde | O quê |
 |---|---|
 | JVM | Comandos, módulos, detecção de perfil, proteção contra falhas, limites e cálculos |
-| Emuladores API 27 (1 GB) e API 35 | Interface nos dois perfis, rotação, troca de perfil, autoteste, 10 aberturas a frio, 1.000 eventos aleatórios e RAM |
+| Emuladores API 27 e API 35 | Interface nos dois perfis, rotação, troca de perfil, autoteste, 10 aberturas a frio, 1.000 eventos aleatórios e RAM |
+
+O emulador de Android 8.1 exige pelo menos 1,5 GB de RAM. Por isso, ele não reproduz o 1 GB do J2 Core, e o comportamento com pouca memória só pode ser comprovado no aparelho.
 
 ## Roteiro no aparelho real, sem computador
 

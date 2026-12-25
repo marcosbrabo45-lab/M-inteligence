@@ -26,11 +26,11 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
 done
 say "Abertura a frio (pior de 10): $worst ms"
 
-# Toca no elemento com o texto indicado, localizado pela árvore de acessibilidade.
+# Toca no elemento cujo atributo de texto contém o trecho indicado (aspas delimitam o texto inteiro), localizado pela árvore de acessibilidade.
 tap() {
   adb shell uiautomator dump /sdcard/tela.xml >/dev/null
   local point
-  point="$(adb shell cat /sdcard/tela.xml | tr '>' '\n' | grep -F "text=\"$1" | head -1 |
+  point="$(adb shell cat /sdcard/tela.xml | tr '>' '\n' | grep -F "$1" | head -1 |
     sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' |
     awk 'NF == 4 {print int(($1 + $3) / 2), int(($2 + $4) / 2)}')"
   [ -n "$point" ] || { say "FALHA: elemento não encontrado na tela: $1"; exit 1; }
@@ -41,15 +41,15 @@ tap() {
 photo() { adb exec-out screencap -p > "$out/api$api-$1.png"; }
 
 for profile in Lite Performance; do
-  tap "Sistema"
-  tap "$profile: "
+  tap 'text="Sistema"'
+  tap "text=\"$profile: "
   photo "$profile-sistema"
-  tap "Central"
+  tap 'text="Central"'
   photo "$profile-central"
-  tap "Módulos"
+  tap 'text="Módulos"'
   photo "$profile-modulos"
-  tap "Conversa"
-  tap "Ver comandos"
+  tap 'text="Conversa"'
+  tap 'text="Ver comandos"'
   photo "$profile-conversa"
 done
 say "Telas percorridas nos dois perfis"

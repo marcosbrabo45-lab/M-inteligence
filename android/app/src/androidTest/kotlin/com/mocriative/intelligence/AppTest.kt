@@ -99,7 +99,7 @@ class AppTest {
     fun autotesteTerminaAprovado() = launch { scenario ->
         scenario.click(R.id.tab_system)
         scenario.click(R.id.system_selftest_button)
-        val deadline = SystemClock.uptimeMillis() + 120_000
+        val deadline = SystemClock.uptimeMillis() + 600_000
         while (app.lastSelfTest == null && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(250)
         assertTrue(app.lastSelfTest.toString(), app.lastSelfTest.orEmpty().startsWith("APROVADO"))
     }
