@@ -80,7 +80,7 @@ jobs:
           retention-days: 30
 
   emulador:
-    name: Emulador API ${{ matrix.api }} ${{ matrix.options }}${{ matrix.build }}
+    name: Emulador API ${{ matrix.api }} ${{ matrix.build }}
     needs: apk
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -92,8 +92,8 @@ jobs:
           - { api: 27, arch: x86, target: google_apis, ram: 1536M }
           - { api: 34, arch: x86_64, target: default, ram: 4096M }
           # Mesma versão do Android do Redmi Note 14S.
-          - { api: 35, arch: x86_64, target: default, ram: 4096M, options: "-feature -Vulkan" }
-          - { api: 35, arch: x86_64, target: default, ram: 4096M, build: "12414864" }
+          - { api: 35, arch: x86_64, target: default, ram: 4096M, gpu: guest, build: "12414864" }
+          - { api: 35, arch: x86_64, target: default, ram: 4096M, gpu: swiftshader_indirect, build: "13278158" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -126,7 +126,7 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: false
           cores: 4
-          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none ${{ matrix.options }}
+          emulator-options: -no-window -gpu ${{ matrix.gpu || 'swiftshader' }} -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
           emulator-build: ${{ matrix.build }}
           working-directory: android
           script: |
