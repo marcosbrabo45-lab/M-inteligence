@@ -25,7 +25,7 @@
     <string name="chat_empty">Aguardando comando, Senhor.</string>
     <string name="chat_hint">Digite ou toque em Falar</string>
     <string name="chat_send">Enviar</string>
-    <string name="chat_help">Ver comandos</string>
+    <string name="chat_help">Ajuda</string>
     <string name="chat_clear">Limpar</string>
 
     <string name="modules_title">12 módulos</string>

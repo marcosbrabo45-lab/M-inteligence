@@ -3,6 +3,7 @@ package com.mocriative.intelligence.ui
 import android.app.AlertDialog
 import android.content.Context
 import android.text.InputType
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -35,6 +36,9 @@ class Form(val context: Context) {
         val row = LinearLayout(context).apply { clipToPadding = false }
         val buttons = items.mapIndexed { index, (label, onClick) ->
             makeButton(label, false, onClick).also {
+                // Reduz a letra em vez de partir palavras longas nas telas estreitas.
+                it.maxLines = 1
+                it.setAutoSizeTextTypeUniformWithConfiguration(10, 15, 1, TypedValue.COMPLEX_UNIT_SP)
                 row.addView(it, LinearLayout.LayoutParams(0, MATCH, 1f).apply { marginStart = if (index == 0) 0 else dp(8) })
             }
         }
@@ -53,15 +57,15 @@ class Form(val context: Context) {
         val field = EditText(context).apply {
             inputType = type
             setText(value)
-            hint = label
-            contentDescription = label
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
         }
         return field(label, field)
     }
 
     fun <T : View> field(label: String, view: T): T {
+        view.id = View.generateViewId()
         add(TextView(context).apply {
+            labelFor = view.id // Leitores de tela anunciam o rótulo junto com o campo.
             text = label
             textSize = 12f
             setTextColor(context.getColor(R.color.mo_gold))
@@ -72,7 +76,6 @@ class Form(val context: Context) {
     fun choice(label: String, options: List<String>, selected: Int): Spinner = field(label, Spinner(context).apply {
         adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, options)
         setSelection(maxOf(selected, 0))
-        contentDescription = label
         minimumHeight = dp(48)
     })
 

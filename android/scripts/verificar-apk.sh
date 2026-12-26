@@ -38,7 +38,11 @@ tap() {
   adb shell input tap $point
   sleep 2
 }
-photo() { adb exec-out screencap -p > "$out/api$api-$1.png"; }
+photo() {
+  # A captura derruba o emulador do Android 15; as demais verificações não dependem dela.
+  [ "$api" != 35 ] || return 0
+  adb exec-out screencap -p > "$out/api$api-$1.png"
+}
 
 for profile in Lite Performance; do
   tap 'text="Sistema"'
@@ -49,7 +53,7 @@ for profile in Lite Performance; do
   tap 'text="Módulos"'
   photo "$profile-modulos"
   tap 'text="Conversa"'
-  tap 'text="Ver comandos"'
+  tap 'text="Ajuda"'
   photo "$profile-conversa"
 done
 say "Telas percorridas nos dois perfis"

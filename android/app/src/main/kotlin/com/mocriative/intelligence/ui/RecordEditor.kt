@@ -66,7 +66,6 @@ class RecordEditor(private val host: Host, private val original: Record, private
         } else if (Field.GROUP in type.fields) {
             group = form.field(type.groupLabel, AutoCompleteTextView(host.activity)).apply {
                 setText(original.group)
-                contentDescription = type.groupLabel
                 threshold = 1
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             }
