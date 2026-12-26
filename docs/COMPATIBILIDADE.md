@@ -27,7 +27,7 @@ A abertura é contada do início do processo até a primeira tela desenhada. O t
 | Animações | Nenhuma | Transições, entrada dos módulos e reflexo no logotipo |
 | Superfícies | Cores sólidas | Gradientes e elevação |
 | Telas em memória | Só a visível | Todas as já abertas |
-| Mensagens mantidas | 20 | 100 |
+| Mensagens exibidas | 20 | 100 |
 | Taxa de atualização | Definida pelo sistema | Maior disponível, no Android 11 ou superior |
 
 O modo Automático usa, nesta ordem:
@@ -42,27 +42,40 @@ Economia de bateria ou animações desativadas no sistema suspendem as animaçõ
 
 | Onde | O quê |
 |---|---|
-| JVM | Comandos, módulos, detecção de perfil, proteção contra falhas, limites e cálculos |
-| Emuladores API 27 e API 35 | Interface nos dois perfis, rotação, troca de perfil, autoteste, 10 aberturas a frio, 1.000 eventos aleatórios e RAM |
+| JVM | Comandos, datas e valores em português, finanças, resumos, importação, ações da IA, módulos, detecção de perfil, proteção contra falhas, limites e cálculos |
+| Node.js | Servidor de IA: acesso, validação, limites e falhas, com uma IA falsa |
+| Emuladores API 27, 34 e 35 | Banco, backup, importação, lembretes, cifra do código, interface nos dois perfis, rotação, troca de perfil, autoteste, 10 aberturas a frio, 1.000 eventos aleatórios e RAM |
 
 O emulador de Android 8.1 exige pelo menos 1,5 GB de RAM. Por isso, ele não reproduz o 1 GB do J2 Core, e o comportamento com pouca memória só pode ser comprovado no aparelho.
 
-### Resultados de 25/12/2026, em emulador sem aceleração
+### Resultados da Alfa 4, em emuladores com aceleração (GitHub Actions, 26/12/2026)
 
-| Verificação | Android 8.1 (1,5 GB) | Android 15 (4 GB) |
-|---|---|---|
-| Abertura do aplicativo | Aprovada | Aprovada (uma vez) |
-| Perfil automático | Lite | Performance |
-| 6 testes de interface | Aprovados | **Inconclusivos**: o emulador ficou instável |
-| Pior de 10 aberturas a frio | 3,99 s | Não medida |
-| 1.000 eventos aleatórios | Sem falhas | Não executado |
-| RAM após uso (PSS total) | 17 MB | Não medida |
+| Verificação | Android 8.1 (1,5 GB) | Android 14 (4 GB) | Android 15 (2 GB) |
+|---|---|---|---|
+| 17 testes de interface e dados | Aprovados | Aprovados | Aprovados |
+| Pior de 10 aberturas a frio | 117 ms | 638 ms | 795 ms |
+| Percurso externo nos dois perfis | Aprovado | Aprovado | Não executado: o emulador cai |
+| 1.000 eventos aleatórios | Sem falhas | Sem falhas | Sem falhas |
+| RAM após uso (PSS total) | 20 MB | 33 MB | 23 MB |
+
+No Android 15, o processo do emulador encerra com uma falha gráfica própria durante trocas seguidas de perfil. O registro do Android não mostra falha do aplicativo, mas isso precisa ser confirmado no Redmi.
+
+Também conferido em um emulador Android 8.1: um lembrete criado por texto disparou no minuto certo, inclusive com o processo do aplicativo encerrado.
+
+### O que ainda não foi testado
+
+- Qualquer função nos dois aparelhos reais, inclusive bateria, fluidez e 120 Hz.
+- IA e transcrição com o Workers AI real, e o aplicativo ligado ao servidor.
+- Reconhecimento e síntese de voz com fala de verdade.
+- Bloqueio pela senha do celular e lembretes após reiniciar o aparelho.
+- Importação de uma exportação verdadeira do ChatGPT; o teste usa um arquivo criado no mesmo formato.
 
 ## Roteiro no aparelho real, sem computador
 
 | Área | Passos | Aprovado quando |
 |---|---|---|
 | Compatibilidade | Instalar; abrir as 4 telas e os 12 módulos; girar a tela; usar a maior fonte do sistema | Nada cortado ou inacessível |
+| Funções | Falar um pedido; criar um lembrete para 5 minutos e fechar o aplicativo; salvar e restaurar uma cópia; ligar o bloqueio | Cada função conclui sem erro |
 | Perfil | Conferir o perfil Automático; alternar Lite e Performance | Perfil esperado; escolha mantida ao reabrir |
 | Desempenho | Abrir a frio 10 vezes | Pior abertura abaixo de 5 s |
 | Memória | Usar por 5 minutos e medir; executar o autoteste | Dentro da meta; autoteste aprovado |

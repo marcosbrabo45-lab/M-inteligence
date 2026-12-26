@@ -16,7 +16,7 @@ Leia este arquivo ao retomar o projeto em uma nova sessão.
 |---|---|
 | `78ae970` | Protótipos web originais |
 | `d1b9602` | Alfa 3: aplicativo local, etapas 0 e 1 |
-| `cba7a7a` | Alfa 4: primeira versão com banco, IA, voz e módulos |
+| `184cdf4` | Alfa 4: banco, IA, voz, lembretes e 12 módulos; testes aprovados na execução 7 do GitHub Actions |
 
 Para voltar a um ponto, crie uma branch a partir do commit; não reescreva o histórico.
 
